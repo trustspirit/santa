@@ -61,10 +61,10 @@ button:disabled { cursor: default; }
 .door[aria-selected="true"].has-mine .c { color: #FF9AAB; }
 
 /* day */
-.app main { position: relative; isolation: isolate; }
+.hours { position: relative; isolation: isolate; }
 /* faint crowd illustration peeking in at the bottom of the hour list */
-.app main::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -16px; height: 320px; z-index: -1; pointer-events: none;
+.hours::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -16px; height: 320px; z-index: -1; margin: 0 calc(-1 * var(--pad)); pointer-events: none;
   background: url('/img/crowd.webp') center bottom / cover no-repeat; opacity: 0.22;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%); mask-image: linear-gradient(to bottom, transparent, #000 70%);
 }
@@ -209,3 +209,11 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
   .sheet .grab { visibility: hidden; height: 0; margin: 8px auto 0; padding-bottom: 0; }
   .admin .admin-content { padding: 0 var(--pad); }
 }
+
+/* ---------- app shell: header + date strip stay put, only the hours scroll, ending above the bar ---------- */
+.app.shell { height: 100dvh; min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; overflow: hidden; }
+.app.shell > .top, .app.shell > .doors-wrap { flex: none; }
+.app.shell > .doors-wrap { position: relative; }
+.app.shell > main { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 20px; }
+.app.shell > main .day-head { position: sticky; top: 0; z-index: 3; background: var(--snow); }
+.app.shell > .bar { position: relative; flex: none; left: auto; right: auto; bottom: auto; }

@@ -27,7 +27,7 @@ export function startApp(root: HTMLElement, hooks: AppHooks): AppStore {
   document.documentElement.lang = store.get().lang;
   onLangChange(lang => store.set({ lang }));
 
-  const app = h('div', { class: 'app' });
+  const app = h('div', { class: 'app shell' });
   root.append(app);
   mountHeader(app, store, () => hooks.openMine(store));
   mountDateStrip(app, store);
