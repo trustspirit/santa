@@ -171,3 +171,4 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .mine-list .note { font-size: 12px; color: var(--muted); max-width: 150px; text-align: right; }
 .mine-list .x { height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--frost); font-weight: 600; font-size: 14px; color: var(--santa-deep); }
 .who { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.success-art { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 12px; margin: 4px 0 14px; background: #F1EBE3; }
