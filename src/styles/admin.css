@@ -1,0 +1,23 @@
+.admin .admin-content { padding: 0 var(--pad); }
+.admin .doors-wrap { margin: 0 calc(-1 * var(--pad)); }
+.admin-form { max-width: 420px; }
+.admin-form .cta { width: 100%; margin-top: 4px; }
+.admin-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
+.btn.small { width: auto; height: 40px; padding: 0 14px; font-size: 14px; }
+.admin-hours { list-style: none; margin: 12px 0 0; padding: 0; }
+.admin-hours li { display: flex; gap: 12px; align-items: stretch; min-height: 64px; border-bottom: 1px solid var(--frost); padding: 8px 0; }
+.admin-hours .pick { display: flex; align-items: center; gap: 10px; width: 92px; flex: none; cursor: pointer; }
+.admin-hours .pick input { width: 22px; height: 22px; accent-color: var(--santa); }
+.admin-hours .t { font-weight: 600; }
+.who-cell { display: flex; flex-direction: column; justify-content: center; gap: 1px; font-size: 14px; min-width: 0; }
+.who-cell b { font-size: 16px; }
+.who-cell span { color: var(--muted); }
+.who-cell a { color: var(--night); }
+.who-cell.empty { color: var(--faint); }
+.admin-recent { margin: 28px 0 0; }
+.admin-recent h2 { font-size: 16px; margin: 0 0 8px; }
+.admin-recent ul { list-style: none; margin: 0; padding: 0; }
+.admin-recent li { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--frost); font-size: 14px; }
+.admin-recent .muted { color: var(--muted); }
+.admin .bar-inner .btn, .admin .bar-inner .cta { width: auto; padding: 0 16px; }
+.invite-url { font-size: 14px !important; }

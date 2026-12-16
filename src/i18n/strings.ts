@@ -102,7 +102,7 @@ export const ko = {
 export type StringKey = keyof typeof ko;
 
 export const en: Record<StringKey, string> = {
-  campaign: 'Light the World Giving Machine',
+  campaign: 'Giving Machine',
   title: 'Volunteer as Santa',
   dateLine: 'Dec 17–27, daily 10 am–10 pm',
   langToggle: '한국어',

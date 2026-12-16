@@ -22,7 +22,6 @@ export function mountHeader(root: HTMLElement, store: AppStore, onMine: () => vo
     logo.setAttribute('aria-label', '#LightTheWorld');
     setText(title, t('title'));
     setText(campaign, t('campaign'));
-    campaign.hidden = getLang() === 'en'; // the #LightTheWorld logo already says it in English
     setText(dates, t('dateLine'));
     setText(lang, t('langToggle'));
     setText(mine, t('mySignups'));
