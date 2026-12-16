@@ -29,16 +29,11 @@ button:disabled { cursor: default; }
 .chip.lang { color: var(--muted); }
 
 /* doors */
-.doors-wrap { position: sticky; top: 0; z-index: 5; isolation: isolate; background: var(--snow); border-bottom: 1px solid var(--frost); }
-/* faint giving-machine crowd illustration behind the date doors */
-.doors-wrap::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: url('/img/crowd.webp') center 40% / cover no-repeat; opacity: 0.18;
-}
+.doors-wrap { position: sticky; top: 0; z-index: 5; background: var(--snow); border-bottom: 1px solid var(--frost); }
 .doors { display: flex; gap: 8px; padding: 4px var(--pad) 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: none; }
 .doors::-webkit-scrollbar { display: none; }
 .door {
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--paper);
   flex: none; width: 58px; height: 80px; scroll-snap-align: start;
   border: 1.5px solid var(--fir); border-radius: 29px 29px 6px 6px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; position: relative;
@@ -55,6 +50,13 @@ button:disabled { cursor: default; }
 .door[aria-selected="true"].has-mine .c { color: #FF9AAB; }
 
 /* day */
+.app main { position: relative; isolation: isolate; }
+/* faint crowd illustration peeking in at the bottom of the hour list */
+.app main::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -16px; height: 320px; z-index: -1; pointer-events: none;
+  background: url('/img/crowd.webp') center bottom / cover no-repeat; opacity: 0.22;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%); mask-image: linear-gradient(to bottom, transparent, #000 70%);
+}
 .day-head { display: flex; justify-content: space-between; align-items: baseline; padding: 16px var(--pad) 10px; margin: 0; font-size: 16px; font-weight: 700; }
 .day-head .count { font-size: 13px; font-weight: 500; color: var(--muted); }
 .hours { list-style: none; margin: 0; padding: 0 var(--pad); touch-action: pan-y; }
