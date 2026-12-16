@@ -9,7 +9,10 @@ export interface RosterRow {
   name: string | null; phone: string | null; booked_at: string | null;
 }
 
-const quote = (v: string): string => (/[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+const quote = (raw: string): string => {
+  const v = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw; // neutralize spreadsheet formulas
+  return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+};
 
 const kst = (iso: string): string => {
   const d = new Date(new Date(iso).getTime() + 9 * 3600_000);

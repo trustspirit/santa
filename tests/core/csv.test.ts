@@ -21,4 +21,9 @@ describe('toCsv', () => {
     expect(lines[1]).toBe('12/19(토) 12:00–13:00,서울 남 스테이크,강남1 와드,김철수,010-1234-5678,12/16 19:00');
     expect(lines[2]).toBe('12/19(토) 13:00–14:00,,,,,');
   });
+  it('neutralizes spreadsheet formulas in user input', () => {
+    const line = toCsv([row({ name: '=HYPERLINK("x")', ward_name: '+1 와드' })], 'ko').split('\r\n')[1];
+    expect(line).toContain(`"'=HYPERLINK(""x"")"`);
+    expect(line).toContain(`'+1 와드`);
+  });
 });
