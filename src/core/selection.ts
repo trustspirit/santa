@@ -1,27 +1,14 @@
-import { HOURS, parseSlotId, slotId } from './schedule';
+import { parseSlotId } from './schedule';
 
 export type SlotStatus = 'free' | 'booked' | 'mine' | 'past';
 export type StatusFn = (id: string) => SlotStatus;
 export interface Run { day: string; start: number; end: number; ids: string[] }
 
-const LAST_HOUR = HOURS[HOURS.length - 1];
-
-/** Tap behavior: deselect a selected hour; on a day with nothing selected, pick this hour + the next free one. */
+/** Tap behavior: each tap toggles exactly one free hour. */
 export function toggleSlot(selected: ReadonlySet<string>, id: string, status: StatusFn): Set<string> {
   const next = new Set(selected);
-  if (next.has(id)) {
-    next.delete(id);
-    return next;
-  }
-  if (status(id) !== 'free') return next;
-
-  const { day, hour } = parseSlotId(id);
-  const dayHasSelection = [...next].some(s => parseSlotId(s).day === day);
-  next.add(id);
-  if (!dayHasSelection && hour < LAST_HOUR) {
-    const following = slotId(day, hour + 1);
-    if (status(following) === 'free') next.add(following);
-  }
+  if (next.has(id)) next.delete(id);
+  else if (status(id) === 'free') next.add(id);
   return next;
 }
 

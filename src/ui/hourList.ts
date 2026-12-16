@@ -5,13 +5,13 @@ import { freeCount, slotStatusOf } from '../app/derive';
 import type { AppStore } from '../app/state';
 import { h, setText, toggleClass } from './dom';
 
-interface Row { li: HTMLLIElement; time: HTMLElement; slot: HTMLButtonElement; label: HTMLElement; trim: HTMLButtonElement }
+interface Row { li: HTMLLIElement; time: HTMLElement; slot: HTMLButtonElement; label: HTMLElement }
 
 /**
  * Twelve fixed rows that are reused for every day: switching day or language only
  * updates text/classes in place, so nothing moves.
  */
-export function mountHourList(root: HTMLElement, store: AppStore, onTap: (id: string) => void, onTrim: (id: string) => void): void {
+export function mountHourList(root: HTMLElement, store: AppStore, onTap: (id: string) => void): void {
   const headTitle = h('span');
   const headCount = h('span', { class: 'count' });
   const head = h('h2', { class: 'day-head' }, headTitle, headCount);
@@ -21,19 +21,16 @@ export function mountHourList(root: HTMLElement, store: AppStore, onTap: (id: st
   const rows: Row[] = HOURS.map(hour => {
     const time = h('span', { class: 't tnum' }, formatHour(hour));
     const label = h('span', { class: 'label' });
-    const trim = h('button', { class: 'trim', type: 'button', hidden: true });
-    const slot = h('button', { class: 'slot loading', type: 'button' }, label, trim);
+    const slot = h('button', { class: 'slot loading', type: 'button' }, label);
     const li = h('li', { class: 'row' }, time, slot);
     list.append(li);
-    return { li, time, slot, label, trim };
+    return { li, time, slot, label };
   });
 
   rows.forEach((r, i) => {
-    r.slot.addEventListener('click', e => {
-      if ((e.target as Element).closest('.trim')) return;
+    r.slot.addEventListener('click', () => {
       onTap(slotId(store.get().day, HOURS[i]));
     });
-    r.trim.addEventListener('click', () => onTrim(slotId(store.get().day, HOURS[i])));
   });
 
   const render = () => {
@@ -70,9 +67,6 @@ export function mountHourList(root: HTMLElement, store: AppStore, onTap: (id: st
       }
       setText(r.label, text);
 
-      const showTrim = st === 'sel' && last && run!.ids.length >= 2;
-      r.trim.hidden = !showTrim;
-      if (showTrim) setText(r.trim, t('trimHour'));
       r.slot.setAttribute('aria-pressed', String(st === 'sel'));
       r.slot.setAttribute('aria-label', `${formatHour(HOURS[i])}, ${text || (st === 'sel' ? t('barSummary', { n: 1 }) : t('slotMine'))}`);
     });

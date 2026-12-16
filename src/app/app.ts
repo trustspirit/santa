@@ -31,11 +31,7 @@ export function startApp(root: HTMLElement, hooks: AppHooks): AppStore {
   root.append(app);
   mountHeader(app, store, () => hooks.openMine(store));
   mountDateStrip(app, store);
-  mountHourList(app, store, id => tap(store, id), id => {
-    const selected = new Set(store.get().selected);
-    selected.delete(id);
-    store.set({ selected });
-  });
+  mountHourList(app, store, id => tap(store, id));
   mountBottomBar(app, store, () => hooks.openBooking(store));
   const banner = h('div', { class: 'banner', role: 'status' });
   app.append(banner);

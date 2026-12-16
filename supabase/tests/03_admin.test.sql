@@ -1,4 +1,8 @@
 begin;
+-- isolate from whatever data the database already holds (rolled back at the end)
+delete from public.booking_events; delete from public.bookings; update public.slots set is_booked = false;
+delete from public.admin_invites; delete from public.admin_sessions; delete from public.admins;
+insert into public.admins (username, pw_hash, must_change_credentials) values ('admin', extensions.crypt('admin', extensions.gen_salt('bf')), true);
 select plan(21);
 
 create temp table t (k text primary key, v text);

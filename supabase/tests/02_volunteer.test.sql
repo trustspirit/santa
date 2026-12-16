@@ -1,4 +1,6 @@
 begin;
+-- isolate from whatever data the database already holds (rolled back at the end)
+delete from public.booking_events; delete from public.bookings; update public.slots set is_booked = false;
 select plan(19);
 
 -- identity normalization matches the client's phoneDigits rules

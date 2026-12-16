@@ -6,14 +6,8 @@ const statusOf = (booked: string[] = [], past: string[] = []) => (id: string): S
   past.includes(id) ? 'past' : booked.includes(id) ? 'booked' : 'free';
 
 describe('toggleSlot', () => {
-  it('selects the tapped hour and the next one by default', () => {
-    expect([...toggleSlot(new Set(), `${D}T12`, statusOf())].sort()).toEqual([`${D}T12`, `${D}T13`]);
-  });
-  it('selects only the last hour of the day', () => {
-    expect([...toggleSlot(new Set(), `${D}T21`, statusOf())]).toEqual([`${D}T21`]);
-  });
-  it('does not extend into a booked hour', () => {
-    expect([...toggleSlot(new Set(), `${D}T12`, statusOf([`${D}T13`]))]).toEqual([`${D}T12`]);
+  it('selects only the tapped hour', () => {
+    expect([...toggleSlot(new Set(), `${D}T12`, statusOf())]).toEqual([`${D}T12`]);
   });
   it('adds a single hour when the day already has a selection', () => {
     const sel = new Set([`${D}T12`, `${D}T13`]);
