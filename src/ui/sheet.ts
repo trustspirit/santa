@@ -3,6 +3,8 @@ import { h } from './dom';
 export interface SheetHandle { close(): void; panel: HTMLElement; setContent(content: HTMLElement): void }
 
 let openCount = 0;
+/** Open sheets, newest last: a back press closes only the top one. */
+const stack: Array<() => void> = [];
 
 /**
  * Bottom sheet. Mobile rules:
@@ -42,9 +44,13 @@ export function openSheet(content: HTMLElement, opts: { onClose?: () => void; la
   panel.addEventListener('focusin', onFocusIn);
 
   let closed = false;
+  let closing = false;
   const teardown = () => {
     if (closed) return;
     closed = true;
+    closing = true;
+    const at = stack.lastIndexOf(onPop);
+    if (at >= 0) stack.splice(at, 1);
     vv?.removeEventListener('resize', fit);
     vv?.removeEventListener('scroll', fit);
     window.removeEventListener('popstate', onPop);
@@ -62,10 +68,12 @@ export function openSheet(content: HTMLElement, opts: { onClose?: () => void; la
 
   // back button closes the sheet instead of leaving the page
   history.pushState({ sheet: true }, '');
-  const onPop = () => teardown();
+  const onPop = () => { if (stack[stack.length - 1] === onPop) teardown(); };
+  stack.push(onPop);
   window.addEventListener('popstate', onPop);
   const close = () => {
-    if (closed) return;
+    if (closing) return;
+    closing = true; // popstate is async: guard against a second back() before it lands
     history.back(); // triggers onPop → teardown
   };
 

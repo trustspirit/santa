@@ -53,9 +53,9 @@ export function startApp(root: HTMLElement, hooks: AppHooks): AppStore {
   subscribeSlots(
     (id, booked) => applyRemote(store, id, booked),
     status => {
-      const wasDown = store.get().connection === 'reconnecting';
       store.set({ connection: status });
-      if (status === 'live' && wasDown) void load(store);
+      // every (re)subscribe refetches: changes made before the socket was up are not replayed
+      if (status === 'live') void load(store);
     },
   );
   setInterval(() => tick(store), 30_000);
@@ -93,12 +93,23 @@ function tick(store: AppStore): void {
   store.set({ now, ...(days.includes(s.day) ? {} : { day: firstDay(now) }), ...(dropped.length ? { selected: kept } : {}) });
 }
 
+let loadSeq = 0;
+
+/** Fetch slot status (and own hours). Only the newest request's result is applied. */
 export async function load(store: AppStore): Promise<void> {
+  const seq = ++loadSeq;
   try {
     const identity = loadSavedIdentity();
-    const [booked, mine] = await Promise.all([fetchSlotStatus(), identity ? mySlots(identity).catch(() => []) : Promise.resolve([])]);
-    store.set({ booked, mine: new Set(mine) });
+    const [booked, mine] = await Promise.all([
+      fetchSlotStatus(),
+      identity ? mySlots(identity).then(ids => new Set(ids), () => null) : Promise.resolve(new Set<string>()),
+    ]);
+    if (seq !== loadSeq) return;
+    const s = store.get();
+    const ownHours = mine ?? s.mine;
+    const { kept, dropped } = pruneUnavailable(s.selected, slotStatusOf(booked, ownHours, s.now));
+    store.set({ booked, mine: ownHours, ...(dropped.length ? { selected: kept } : {}) });
   } catch {
-    flashNotice(store, t('loadFailed'));
+    if (seq === loadSeq) flashNotice(store, t('loadFailed'));
   }
 }

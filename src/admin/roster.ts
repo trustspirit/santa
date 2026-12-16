@@ -42,7 +42,10 @@ export async function showRoster(root: HTMLElement, username: string): Promise<v
     document.body.append(a); a.click(); a.remove();
   });
   const invite = h('button', { class: 'btn small', type: 'button' }, t('adminInvite'));
-  invite.addEventListener('click', openInvite);
+  invite.addEventListener('click', async () => {
+    invite.disabled = true;
+    try { await openInvite(); } finally { invite.disabled = false; }
+  });
   tools.append(csv, invite);
 
   async function load(): Promise<void> {
