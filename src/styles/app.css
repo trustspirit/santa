@@ -16,8 +16,13 @@ button:disabled { cursor: default; }
 .app { max-width: 560px; margin: 0 auto; min-height: 100dvh; padding-bottom: calc(var(--bar-h) + var(--safe-b) + 16px); }
 
 /* header */
-.top { padding: 10px var(--pad) 12px; }
-.hero-art { height: 96px; background: url('/img/crowd.webp') center 30% / cover no-repeat, #E9E2D6; }
+.top { position: relative; isolation: isolate; padding: 10px var(--pad) 12px; }
+/* faint illustration behind the header, fading out toward the content */
+.top::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url('/img/crowd.webp') center 35% / cover no-repeat; opacity: 0.16;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+}
 .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; margin: 0 -8px 10px 0; }
 .logo { display: block; width: 132px; flex: none; color: var(--santa); line-height: 0; }
 .logo svg { width: 100%; height: auto; }
