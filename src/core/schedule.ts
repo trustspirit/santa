@@ -27,3 +27,7 @@ export const slotStart = (id: string): Date => {
 export const isPast = (id: string, now: Date): boolean => slotStart(id).getTime() <= now.getTime();
 
 export const ALL_SLOT_IDS: readonly string[] = EVENT_DAYS.flatMap(day => HOURS.map(h => slotId(day, h)));
+
+/** Days that still have at least one slot that has not started. Past days are hidden from the UI. */
+export const upcomingDays = (now: Date): string[] =>
+  EVENT_DAYS.filter(day => !isPast(slotId(day, HOURS[HOURS.length - 1]), now));

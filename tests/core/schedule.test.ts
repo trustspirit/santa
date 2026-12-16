@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_SLOT_IDS, EVENT_DAYS, HOURS, isPast, parseSlotId, slotId, slotStart } from '../../src/core/schedule';
+import { ALL_SLOT_IDS, EVENT_DAYS, HOURS, isPast, parseSlotId, slotId, slotStart, upcomingDays } from '../../src/core/schedule';
 
 describe('schedule', () => {
   it('covers 2026-12-17 through 2026-12-27', () => {
@@ -27,5 +27,22 @@ describe('schedule', () => {
   it('marks a slot past once it has started', () => {
     expect(isPast('2026-12-17T10', new Date('2026-12-17T01:00:00Z'))).toBe(true);
     expect(isPast('2026-12-17T10', new Date('2026-12-17T00:59:59Z'))).toBe(false);
+  });
+});
+
+describe('upcomingDays', () => {
+  it('drops days whose every slot has started', () => {
+    // 2026-12-19 22:00 KST: the 19th is over, 20th onward remain
+    expect(upcomingDays(new Date('2026-12-19T13:00:00Z'))[0]).toBe('2026-12-20');
+  });
+  it('keeps today while its last slot has not started', () => {
+    // 2026-12-19 20:30 KST: 21:00 still ahead
+    expect(upcomingDays(new Date('2026-12-19T11:30:00Z'))[0]).toBe('2026-12-19');
+  });
+  it('returns all days before the event', () => {
+    expect(upcomingDays(new Date('2026-12-16T00:00:00Z'))).toHaveLength(11);
+  });
+  it('returns nothing after the event', () => {
+    expect(upcomingDays(new Date('2026-12-28T00:00:00Z'))).toEqual([]);
   });
 });
