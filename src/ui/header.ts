@@ -1,21 +1,27 @@
 import { getLang, setLang, t } from '../i18n';
 import type { AppStore } from '../app/state';
-import starSvg from '../../assets/star.svg?raw';
+import logoSvg from '../../assets/lighttheworld-logo.svg?raw';
 import { h, setText } from './dom';
 
 export function mountHeader(root: HTMLElement, store: AppStore, onMine: () => void): void {
+  const banner = h('div', { class: 'hero-art', 'aria-hidden': 'true' });
+  const logo = h('span', { class: 'logo', role: 'img' });
+  logo.innerHTML = logoSvg;
+  const campaign = h('p', { class: 'campaign' });
   const title = h('h1');
-  const campaignText = h('span');
-  const mark = h('span', { class: 'mark', 'aria-hidden': 'true' });
-  mark.innerHTML = starSvg;
-  const campaign = h('p', { class: 'campaign' }, mark, campaignText);
-  const line = h('p');
+  const line = h('p', { class: 'dates' });
   const lang = h('button', { class: 'chip lang', type: 'button', onclick: () => setLang(getLang() === 'ko' ? 'en' : 'ko') });
   const mine = h('button', { class: 'chip mine', type: 'button', onclick: onMine });
-  root.append(h('header', { class: 'top' }, h('div', { class: 'top-row' }, campaign, h('div', { class: 'top-actions' }, lang, mine)), title, line));
+  root.append(
+    banner,
+    h('header', { class: 'top' },
+      h('div', { class: 'top-row' }, logo, h('div', { class: 'top-actions' }, lang, mine)),
+      campaign, title, line),
+  );
 
   const render = () => {
-    setText(campaignText, t('campaign'));
+    logo.setAttribute('aria-label', '#LightTheWorld');
+    setText(campaign, t('campaign'));
     setText(title, t('title'));
     setText(line, t('dateLine'));
     setText(lang, t('langToggle'));
