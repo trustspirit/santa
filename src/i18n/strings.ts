@@ -1,7 +1,7 @@
 export const ko = {
   campaign: '세상을 비추라 기부 자판기',
   title: '산타 봉사 신청',
-  dateLine: '12월 17일 – 27일, 매일 오전 10시 – 오후 10시',
+  dateLine: '12월 17–27일, 매일 10–22시',
   langToggle: 'EN',
   mySignups: '내 신청',
   remaining: '{n}칸 남음',
@@ -104,7 +104,7 @@ export type StringKey = keyof typeof ko;
 export const en: Record<StringKey, string> = {
   campaign: 'Light the World Giving Machine',
   title: 'Volunteer as Santa',
-  dateLine: 'Dec 17 – 27, daily 10 am – 10 pm',
+  dateLine: 'Dec 17–27, daily 10 am–10 pm',
   langToggle: '한국어',
   mySignups: 'My hours',
   remaining: '{n} open',

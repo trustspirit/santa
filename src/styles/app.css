@@ -18,9 +18,10 @@ button:disabled { cursor: default; }
 /* header */
 .top { padding: 10px var(--pad) 12px; }
 .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; margin: 0 -8px 10px 0; }
-.logo { display: block; width: 132px; flex: none; color: var(--santa); line-height: 0; }
+.logo { display: block; width: 120px; flex: none; color: var(--santa); line-height: 0; }
 .logo svg { width: 100%; height: auto; }
-.top .campaign { margin: 0 0 2px; color: var(--santa); font-size: 13px; font-weight: 700; }
+.brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.top .campaign { color: var(--santa); font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 .top h1 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2; }
 .top .dates { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 .top-actions { display: flex; gap: 4px; flex: none; }
@@ -83,7 +84,7 @@ button:disabled { cursor: default; }
 /* merged runs: selected and mine. Borders removed so the bridge aligns exactly. */
 .slot.sel, .slot.mine { border: 0; padding: 0 15.5px; font-weight: 700; }
 .slot.sel { background: var(--santa); color: #fff; }
-.slot.mine { background: #FBE3E8; color: var(--santa-deep); box-shadow: inset 4px 0 0 var(--santa); }
+.slot.mine { background: #FBE3E8; color: var(--santa-deep); }
 .slot.join { border-top-left-radius: 0; border-top-right-radius: 0; }
 .slot.joinb { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .slot.joinb::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--row-gap) + 4px); background: inherit; box-shadow: inherit; z-index: 1; }

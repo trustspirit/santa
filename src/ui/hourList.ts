@@ -66,7 +66,7 @@ export function mountHourList(root: HTMLElement, store: AppStore, onTap: (id: st
       else if (st === 'past') text = t('slotPast');
       else if (run && first) {
         const range = t('runLabel', { range: formatRange(run.start, run.end), n: run.end - run.start });
-        text = st === 'mine' ? `${t('slotMine')} · ${range}` : range;
+        text = st === 'mine' ? `✓ ${t('slotMine')} · ${range}` : range;
       }
       setText(r.label, text);
 
