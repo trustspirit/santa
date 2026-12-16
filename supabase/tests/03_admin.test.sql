@@ -1,5 +1,5 @@
 begin;
-select plan(19);
+select plan(21);
 
 create temp table t (k text primary key, v text);
 grant all on t to anon;
@@ -13,7 +13,10 @@ select is(public.admin_me((select v from t where k = 'tok'))->>'username', 'admi
 
 select is(public.admin_change_credentials((select v from t where k = 'tok'), 'ad', 'christmas2026')->>'error', 'invalid', 'short username rejected');
 select is(public.admin_change_credentials((select v from t where k = 'tok'), 'organizer', 'short')->>'error', 'invalid', 'short password rejected');
+insert into t select 'other', public.admin_login('admin', 'admin')->>'token';
 select is(public.admin_change_credentials((select v from t where k = 'tok'), 'organizer', 'christmas2026')->>'ok', 'true', 'credentials changed');
+select throws_ok(format('select public.admin_me(%L)', (select v from t where k = 'other')), '28000', 'unauthorized', 'other sessions revoked on credential change');
+select is(public.admin_me((select v from t where k = 'tok'))->>'username', 'organizer', 'caller session survives');
 select is((select count(*)::int from public.admin_roster((select v from t where k = 'tok'))), 132, 'roster lists all slots');
 select is(public.admin_login('admin', 'admin')->>'error', 'invalid', 'old credentials gone');
 
