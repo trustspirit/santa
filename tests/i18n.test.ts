@@ -40,3 +40,13 @@ describe('formatRange', () => {
     expect(formatRange(12, 15)).toBe('12:00–15:00');
   });
 });
+
+import { pickInitialLang } from '../src/i18n';
+describe('initial language', () => {
+  it('query beats saved choice, saved beats the English default', () => {
+    expect(pickInitialLang('?lang=kor', 'en')).toBe('ko');
+    expect(pickInitialLang('?lang=en', 'ko')).toBe('en');
+    expect(pickInitialLang('', 'ko')).toBe('ko');
+    expect(pickInitialLang('', null)).toBe('en');
+  });
+});

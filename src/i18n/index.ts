@@ -1,3 +1,4 @@
+import { langFromQuery } from '../core/preview';
 import type { Lang } from '../core/units';
 import { en, ko, type StringKey } from './strings';
 
@@ -5,10 +6,19 @@ const STORAGE_KEY = 'santa.lang';
 const DICTS: Record<Lang, Record<StringKey, string>> = { ko, en };
 const listeners = new Set<(l: Lang) => void>();
 
-function initialLang(): Lang {
-  const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
+/** `?lang=` wins, then the visitor's saved choice, then English. */
+export function pickInitialLang(search: string, saved: string | null): Lang {
+  const fromQuery = langFromQuery(search);
+  if (fromQuery) return fromQuery;
   if (saved === 'ko' || saved === 'en') return saved;
-  return typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  return 'en';
+}
+
+function initialLang(): Lang {
+  if (typeof location === 'undefined' || typeof localStorage === 'undefined') return 'en';
+  const lang = pickInitialLang(location.search, localStorage.getItem(STORAGE_KEY));
+  if (langFromQuery(location.search)) localStorage.setItem(STORAGE_KEY, lang);
+  return lang;
 }
 
 let current: Lang = initialLang();
@@ -19,6 +29,11 @@ export function setLang(lang: Lang): void {
   current = lang;
   localStorage.setItem(STORAGE_KEY, lang);
   document.documentElement.lang = lang;
+  // keep the address shareable: Korean is ?lang=kor, English is the plain url
+  const url = new URL(location.href);
+  if (lang === 'ko') url.searchParams.set('lang', 'kor');
+  else url.searchParams.delete('lang');
+  history.replaceState(history.state, '', url);
   listeners.forEach(fn => fn(lang));
 }
 

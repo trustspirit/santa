@@ -1,6 +1,7 @@
 import { fetchSlotStatus, subscribeSlots } from '../api/slots';
 import { mySlots } from '../api/volunteer';
 import { loadSavedIdentity } from '../core/identity';
+import { previewFor } from '../core/preview';
 import { EVENT_DAYS, parseSlotId, upcomingDays } from '../core/schedule';
 import { pruneUnavailable, toggleSlot } from '../core/selection';
 import { formatHour, getLang, onLangChange, t } from '../i18n';
@@ -24,8 +25,10 @@ export function startApp(root: HTMLElement, hooks: AppHooks): AppStore {
   const store = createStore<AppState>({
     lang: getLang(), now, day: firstDay(now), booked: null, mine: new Set(), selected: new Set(), connection: 'live', notice: null,
   });
+  const syncTitle = (lang: AppState['lang']) => { document.title = previewFor(lang, location.origin).title; };
   document.documentElement.lang = store.get().lang;
-  onLangChange(lang => store.set({ lang }));
+  syncTitle(store.get().lang);
+  onLangChange(lang => { syncTitle(lang); store.set({ lang }); });
 
   const app = h('div', { class: 'app shell' });
   root.append(app);
