@@ -1,0 +1,12 @@
+{
+  "name": "산타 봉사 신청 · 세상을 비추라 기부 자판기",
+  "short_name": "산타 봉사",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFBFC",
+  "theme_color": "#D50032",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

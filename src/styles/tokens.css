@@ -1,18 +1,19 @@
+/* Palette aligned with the Light the World giving machine site (givingmachine.kr). */
 :root {
-  --snow: #FAFBFC;
-  --night: #1A2238;
-  --fir: #2F5D50;
-  --santa: #C41E3A;
-  --santa-deep: #A3162F;
+  --snow: #FAFBFC;      /* cool white page background (as approved in mockup A) */
+  --paper: #FFFFFF;
+  --night: #1F1A17;     /* ink */
+  --fir: #1B2A45;       /* navy: open-slot outline, selected door */
+  --santa: #D50032;     /* campaign red: my selection, my hours, primary CTA */
+  --santa-deep: #992A31;
   --frost: #DDE2EA;
-  --brass: #A8812F;
+  --brass: #C1A01E;     /* gold: today marker */
   --muted: #5B6478;
   --faint: #8790A2;
-  --paper: #FFFFFF;
   --hatch: repeating-linear-gradient(135deg, #EEF1F5 0 6px, #FFFFFF 6px 12px);
 
-  --sans: "Wanted Sans Variable", "Wanted Sans", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-  --serif: "Hahmlet", "Nanum Myeongjo", "AppleMyungjo", serif;
+  --sans: "Wanted Sans Variable", "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", system-ui, sans-serif;
+  --serif: "Hahmlet", "Noto Serif KR", "AppleMyungjo", serif;
 
   --row: 56px;
   --row-gap: 6px;
