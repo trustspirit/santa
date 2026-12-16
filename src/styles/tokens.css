@@ -1,0 +1,22 @@
+:root {
+  --snow: #FAFBFC;
+  --night: #1A2238;
+  --fir: #2F5D50;
+  --santa: #C41E3A;
+  --santa-deep: #A3162F;
+  --frost: #DDE2EA;
+  --brass: #A8812F;
+  --muted: #5B6478;
+  --faint: #8790A2;
+  --paper: #FFFFFF;
+  --hatch: repeating-linear-gradient(135deg, #EEF1F5 0 6px, #FFFFFF 6px 12px);
+
+  --sans: "Wanted Sans Variable", "Wanted Sans", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --serif: "Hahmlet", "Nanum Myeongjo", "AppleMyungjo", serif;
+
+  --row: 56px;
+  --row-gap: 6px;
+  --bar-h: 76px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --pad: 20px;
+}
