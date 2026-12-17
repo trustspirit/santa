@@ -1,5 +1,5 @@
 import { formatDay, formatHour, formatRange, getLang, t } from '../i18n';
-import { HOURS, slotId } from '../core/schedule';
+import { HOURS, isPast, slotId } from '../core/schedule';
 import { runs } from '../core/selection';
 import { freeCount, slotStatusOf } from '../app/derive';
 import type { AppStore } from '../app/state';
@@ -16,7 +16,8 @@ export function mountHourList(root: HTMLElement, store: AppStore, onTap: (id: st
   const headCount = h('span', { class: 'count' });
   const head = h('h2', { class: 'day-head' }, headTitle, headCount);
   const list = h('ol', { class: 'hours' });
-  root.append(h('main', {}, head, list));
+  const main = h('main', {}, head, list);
+  root.append(main);
 
   const rows: Row[] = HOURS.map(hour => {
     const time = h('span', { class: 't tnum' }, formatHour(hour));
@@ -72,9 +73,27 @@ export function mountHourList(root: HTMLElement, store: AppStore, onTap: (id: st
     });
   };
 
+  /**
+   * On opening a day, skip hours that are already over: the hour in progress sits at the
+   * top (under the sticky day heading) so the list starts at "now". Other days start at the top.
+   */
+  let autoTop = -1; // scrollTop we last set; -1 once the user has scrolled on their own
+  const scrollToNow = () => requestAnimationFrame(() => {
+    const { day, now } = store.get();
+    const next = HOURS.findIndex(hour => !isPast(slotId(day, hour), now));
+    const i = next === -1 ? rows.length - 1 : Math.max(0, next - 1);
+    const offset = i === 0 ? -main.scrollTop : rows[i].li.getBoundingClientRect().top - main.getBoundingClientRect().top - head.offsetHeight;
+    main.scrollTop += offset;
+    autoTop = main.scrollTop;
+  });
+
   render();
+  scrollToNow();
+  // Web fonts change row heights after first paint: line up again unless the user already scrolled.
+  void document.fonts?.ready.then(() => { if (main.scrollTop === autoTop) scrollToNow(); });
   store.subscribe((s, p) => {
     if (s.booked !== p.booked || s.mine !== p.mine || s.selected !== p.selected || s.day !== p.day || s.lang !== p.lang || s.now !== p.now) render();
+    if (s.day !== p.day) scrollToNow();
   });
 
   // Horizontal swipe on the list moves between days.
