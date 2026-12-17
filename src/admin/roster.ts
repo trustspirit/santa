@@ -11,6 +11,7 @@ import { formatDay, formatHour, formatRange, getLang, t } from '../i18n';
 import { h } from '../ui/dom';
 import { createIdentityForm } from '../ui/identityForm';
 import { openSheet } from '../ui/sheet';
+import { toast } from '../ui/toast';
 import { go } from './router';
 import { adminFrame } from './shell';
 
@@ -118,7 +119,7 @@ export async function showRoster(root: HTMLElement, username: string): Promise<v
       submit.disabled = true;
       try {
         const res = await adminAssign(form.value(), ids);
-        if (res.ok) { selected.clear(); sheet.close(); await load(); return; }
+        if (res.ok) { selected.clear(); sheet.close(); toast(t('adminAssigned', { n: ids.length })); await load(); return; }
         error.textContent = res.conflicts?.length ? t('conflictTitle') : t('invalidInput');
       } catch { error.textContent = t('networkError'); }
       submit.disabled = false;
@@ -134,7 +135,7 @@ export async function showRoster(root: HTMLElement, username: string): Promise<v
     no.addEventListener('click', () => sheet.close());
     yes.addEventListener('click', async () => {
       yes.disabled = true;
-      try { await adminCancel(ids); selected.clear(); sheet.close(); await load(); }
+      try { await adminCancel(ids); selected.clear(); sheet.close(); toast(t('adminCancelled', { n: ids.length })); await load(); }
       catch { error.textContent = t('networkError'); yes.disabled = false; }
     });
   }

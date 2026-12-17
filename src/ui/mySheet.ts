@@ -7,6 +7,7 @@ import type { AppStore } from '../app/state';
 import { h } from './dom';
 import { createIdentityForm } from './identityForm';
 import { openSheet, type SheetHandle } from './sheet';
+import { toast } from './toast';
 
 /** "My hours": list own bookings, cancel any hour before it starts, switch person. */
 export function openMySheet(store: AppStore): void {
@@ -102,6 +103,7 @@ function confirmCancel(sheet: SheetHandle, store: AppStore, identity: Identity, 
         const mine = new Set(s.mine); mine.delete(id);
         const booked = new Map(s.booked ?? []); booked.set(id, false);
         store.set({ mine, booked });
+        toast(t('cancelled', { when }));
         await showList(sheet, store, identity, [...mine]);
       } else {
         error.textContent = res.error === 'too_late' ? t('tooLate') : t('invalidInput');

@@ -123,6 +123,15 @@ button:disabled { cursor: default; }
 }
 .banner.on { opacity: 1; }
 
+/* action confirmation (cancel / assign): sits above the sheet layer */
+.toast {
+  position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translate(-50%, -8px); z-index: 50;
+  max-width: calc(100% - 32px); background: var(--night); color: #fff; font-size: 14px; font-weight: 600;
+  padding: 10px 16px; border-radius: 20px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  opacity: 0; pointer-events: none; transition: opacity 200ms, transform 200ms;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
