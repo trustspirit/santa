@@ -156,14 +156,10 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 }
 .field select { background-image: linear-gradient(45deg, transparent 50%, var(--night) 50%), linear-gradient(135deg, var(--night) 50%, transparent 50%);
   background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+.field select:disabled { color: #9AA3B2; background-color: #F6F7F9; }
 .field input:focus, .field select:focus { border-color: var(--night); outline: none; }
 .field .err { display: block; min-height: 18px; margin-top: 4px; font-size: 13px; color: var(--santa-deep); }
 .field.invalid input { border-color: var(--santa); }
-.listbox { list-style: none; margin: -2px 0 0; padding: 0; border: 1.5px solid var(--night); border-top: 0; border-radius: 0 0 10px 10px; background: var(--paper); }
-.listbox li { padding: 12px 14px; font-size: 16px; border-top: 1px solid var(--frost); cursor: pointer; }
-.listbox li[aria-selected="true"], .listbox li:active { background: #F1F3F6; }
-.listbox mark { background: none; color: var(--santa); font-weight: 700; }
-.field.open input { border-radius: 10px 10px 0 0; border-bottom-color: var(--frost); }
 
 .sheet .cta, .btn { width: 100%; }
 .btn { height: 52px; border-radius: 12px; font-weight: 700; font-size: 16px; border: 1.5px solid var(--night); background: var(--paper); }
@@ -180,7 +176,6 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .mine-list { list-style: none; margin: 0 0 12px; padding: 0; }
 .mine-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; border-bottom: 1px solid var(--frost); }
 .mine-list .when { font-weight: 700; font-size: 15px; }
-.mine-list .note { font-size: 12px; color: var(--muted); max-width: 150px; text-align: right; }
 .mine-list .x { height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--frost); font-weight: 600; font-size: 14px; color: var(--santa-deep); }
 .who { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
 .success-art { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 12px; margin: 4px 0 14px; background: #F1EBE3; }

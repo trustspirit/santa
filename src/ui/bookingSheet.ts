@@ -6,6 +6,7 @@ import { formatDay, formatRange, getLang, t } from '../i18n';
 import type { AppStore } from '../app/state';
 import { h } from './dom';
 import { createIdentityForm } from './identityForm';
+import { showMine } from './mySheet';
 import { openSheet, type SheetHandle } from './sheet';
 
 const runText = (r: Run): string => `${formatDay(r.day, getLang()).short} ${formatRange(r.start, r.end)}`;
@@ -58,7 +59,7 @@ async function submitBooking(sheet: SheetHandle, store: AppStore, identity: Iden
       const booked = new Map(s.booked ?? []);
       res.booked.forEach(id => booked.set(id, true));
       store.set({ mine: new Set([...s.mine, ...res.booked]), booked, selected: new Set() });
-      showSuccess(sheet, runs(res.booked));
+      showSuccess(sheet, store, runs(res.booked));
     } else if (res.conflicts?.length) {
       const s = store.get();
       const booked = new Map(s.booked ?? []);
@@ -101,7 +102,7 @@ function showConflict(sheet: SheetHandle, store: AppStore, identity: Identity, i
     h('div', { class: 'actions' }, error, ...(remaining.length ? [retry] : []), reselect)));
 }
 
-function showSuccess(sheet: SheetHandle, booked: Run[]): void {
+function showSuccess(sheet: SheetHandle, store: AppStore, booked: Run[]): void {
   const done = h('button', { class: 'cta', type: 'button', onclick: () => sheet.close() }, t('done'));
   const cal = h('button', { class: 'btn', type: 'button' }, t('addToCalendar'));
   cal.addEventListener('click', () => {
@@ -117,6 +118,7 @@ function showSuccess(sheet: SheetHandle, booked: Run[]): void {
     h('h2', {}, t('successTitle')),
     runList(booked),
     h('p', { class: 'lede' }, t('successBody')),
-    h('div', { class: 'actions' }, done, cal)));
+    h('div', { class: 'actions' }, done, cal,
+      h('button', { class: 'link', type: 'button', onclick: () => showMine(sheet, store) }, t('manageSignups')))));
   setTimeout(() => done.focus({ preventScroll: true }), 50);
 }

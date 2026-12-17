@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalWard, listUnits, searchWards } from '../../src/core/units';
+import { canonicalWard, listUnits } from '../../src/core/units';
 
 describe('unit directory', () => {
   it('has 12 stakes and 5 districts with 102 wards and branches', () => {
@@ -10,24 +10,6 @@ describe('unit directory', () => {
   });
   it('includes the Seoul military district with 7 branches', () => {
     expect(listUnits().find(u => u.id === 'seoul-military')?.wards).toHaveLength(7);
-  });
-});
-
-describe('searchWards', () => {
-  it('matches Korean partial input', () => {
-    expect(searchWards('seoul-south', '강남', 'ko').map(w => w.ko)).toEqual(['강남1 와드', '강남2 와드']);
-  });
-  it('matches English input case-insensitively', () => {
-    expect(searchWards('seoul-south', 'gangnam', 'en')).toHaveLength(2);
-  });
-  it('ignores spaces', () => {
-    expect(searchWards('seoul-south', '강남 1', 'ko').map(w => w.ko)).toEqual(['강남1 와드']);
-  });
-  it('ranks prefix matches first', () => {
-    expect(searchWards('seoul-military', '군', 'ko')[0].ko).toBe('군산 군인 지부');
-  });
-  it('returns all wards of the unit for an empty query', () => {
-    expect(searchWards('jeju', '', 'ko')).toHaveLength(2);
   });
 });
 

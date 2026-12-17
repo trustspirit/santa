@@ -8,11 +8,13 @@ import { h } from './dom';
 import { createIdentityForm } from './identityForm';
 import { openSheet, type SheetHandle } from './sheet';
 
-const DAY_MS = 24 * 3600_000;
-
-/** "My hours": list own bookings, cancel per hour (24h rule), switch person. */
+/** "My hours": list own bookings, cancel any hour before it starts, switch person. */
 export function openMySheet(store: AppStore): void {
-  const sheet = openSheet(h('div'), { label: t('myTitle') });
+  showMine(openSheet(h('div'), { label: t('myTitle') }), store);
+}
+
+/** Render "My hours" into an already open sheet (also used right after booking). */
+export function showMine(sheet: SheetHandle, store: AppStore): void {
   const saved = loadSavedIdentity();
   if (saved) void showList(sheet, store, saved);
   else showLookup(sheet, store);
@@ -64,15 +66,9 @@ async function showList(sheet: SheetHandle, store: AppStore, identity: Identity,
     const day = id.slice(0, 10);
     const hour = Number(id.slice(11));
     const when = `${formatDay(day, lang).short} ${formatRange(hour, hour + 1)}`;
-    const tooLate = slotStart(id).getTime() - now.getTime() < DAY_MS;
-    const li = h('li', {}, h('span', { class: 'when tnum' }, when));
-    if (tooLate) li.append(h('span', { class: 'note' }, t('tooLate')));
-    else {
-      const x = h('button', { class: 'x', type: 'button' }, t('cancel'));
-      x.addEventListener('click', () => confirmCancel(sheet, store, identity, id, when));
-      li.append(x);
-    }
-    return li;
+    const x = h('button', { class: 'x', type: 'button' }, t('cancel'));
+    x.addEventListener('click', () => confirmCancel(sheet, store, identity, id, when));
+    return h('li', {}, h('span', { class: 'when tnum' }, when), x);
   });
 
   const switchBtn = h('button', { class: 'link', type: 'button' }, t('switchPerson'));
@@ -85,9 +81,11 @@ async function showList(sheet: SheetHandle, store: AppStore, identity: Identity,
   sheet.setContent(h('div', {},
     h('h2', {}, t('myTitle')),
     who,
-    items.length ? h('ul', { class: 'mine-list' }, ...items) : h('p', { class: 'lede' }, t('myEmpty')),
+    ...(items.length ? [h('ul', { class: 'mine-list' }, ...items), h('p', { class: 'lede' }, t('myChangeHint'))] : [h('p', { class: 'lede' }, t('myEmpty'))]),
     error,
-    h('div', { class: 'actions' }, h('button', { class: 'cta', type: 'button', onclick: () => sheet.close() }, t('close')), switchBtn)));
+    h('div', { class: 'actions' },
+      h('button', { class: 'cta', type: 'button', onclick: () => sheet.close() }, t('close')),
+      switchBtn)));
 }
 
 function confirmCancel(sheet: SheetHandle, store: AppStore, identity: Identity, id: string, when: string): void {

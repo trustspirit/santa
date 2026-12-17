@@ -33,14 +33,14 @@ select is((select count(*)::int from public.booking_events where kind = 'book'),
 -- cancellation
 select is(public.santa_cancel('00000000-0000-0000-0000-00000000000b', '{2026-12-19T12}', 'self', '2026-12-16 12:00+09'),
           '{"ok": false, "error": "not_owner", "slots": ["2026-12-19T12"]}'::jsonb, 'cannot cancel others');
-select is(public.santa_cancel('00000000-0000-0000-0000-00000000000a', '{2026-12-19T12}', 'self', '2026-12-18 12:30+09'),
-          '{"ok": false, "error": "too_late", "slots": ["2026-12-19T12"]}'::jsonb, 'self cancel within 24h refused');
-select is(public.santa_cancel('00000000-0000-0000-0000-00000000000a', '{2026-12-19T12}', 'self', '2026-12-18 11:59+09')->>'ok',
-          'true', 'self cancel 24h+ before ok');
+select is(public.santa_cancel('00000000-0000-0000-0000-00000000000a', '{2026-12-19T12}', 'self', '2026-12-19 12:00+09'),
+          '{"ok": false, "error": "too_late", "slots": ["2026-12-19T12"]}'::jsonb, 'self cancel of a started hour refused');
+select is(public.santa_cancel('00000000-0000-0000-0000-00000000000a', '{2026-12-19T12}', 'self', '2026-12-19 11:59+09')->>'ok',
+          'true', 'self cancel right before start ok');
 select is((select is_booked from public.slots where id = '2026-12-19T12'), false, 'slot freed');
 select is((select count(*)::int from public.booking_events where kind = 'cancel' and actor = 'self'), 1, 'cancel logged');
-select is(public.santa_cancel('00000000-0000-0000-0000-00000000000a', '{2026-12-19T13}', 'admin', '2026-12-19 12:30+09')->>'ok',
-          'true', 'admin cancel ignores 24h rule');
+select is(public.santa_cancel('00000000-0000-0000-0000-00000000000a', '{2026-12-19T13}', 'admin', '2026-12-19 13:30+09')->>'ok',
+          'true', 'admin can cancel a started hour');
 
 -- public wrappers
 select is(public.my_slots('seoul-south', '강남1 와드', '없는사람', '01099998888'), '{}'::text[], 'unknown identity → empty');
